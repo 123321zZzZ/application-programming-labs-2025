@@ -50,3 +50,33 @@ def add_gaussian_noise(image: np.ndarray, loc: float = 0.0, scale: float = 100.0
     return noisy
 
 
+def save_image(image: np.ndarray, output_path: Path) -> None:
+    """
+    Сохраняет изображение в файл.
+
+    Args:
+        image (np.ndarray): Изображение в формате BGR (uint8).
+        output_path (Path): Путь для сохранения (включая имя файла).
+
+    Raises:
+        RuntimeError: Если OpenCV не смог записать файл.
+    """
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    success = cv2.imwrite(str(output_path), image)
+    if not success:
+        raise RuntimeError(f"Не удалось сохранить изображение: {output_path}")
+
+
+def show_image(image: np.ndarray) -> None:
+    """
+    Отображает изображение с помощью matplotlib (в RGB).
+
+    Args:
+        image (np.ndarray): Входное изображение в формате BGR.
+    """
+    rgb_image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+    plt.imshow(rgb_image)  
+    plt.axis('off')
+    plt.show()
+
+
