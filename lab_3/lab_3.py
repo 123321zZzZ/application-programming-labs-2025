@@ -1,3 +1,11 @@
+import cv2
+import numpy as np
+from pathlib import Path
+import matplotlib.pyplot as plt
+import argparse
+from typing import Tuple
+
+
 def load_image(image_path: Path) -> np.ndarray:
     """
     Загружает (преобразует в масив чисел) изображение с диска с помощью OpenCV.
@@ -104,3 +112,32 @@ def parse_arguments() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def main() -> None:
+    """
+    Основная функция программы: 
+    - парсит аргументы,
+    - загружает изображение,
+    - добавляет шум,
+    - сохраняет и отображает результат.
+    """
+    args = parse_arguments()
+
+    # Преобразуем пути в абсолютные (относительно текущей рабочей директории)
+    input_path = args.input_image.resolve()
+    output_path = args.output_image.resolve()
+
+    print(f"\nЗагрузка изображения: {input_path}")
+    image = load_image(input_path)
+
+    print(f"\nДобавление шума (loc={args.loc}, scale={args.scale})...")
+    noisy_image = add_gaussian_noise(image, loc=args.loc, scale=args.scale)
+
+    print(f"\nСохранение результата: {output_path}")
+    save_image(noisy_image, output_path)
+
+    print("\nОтображение изображения...")
+    show_image(noisy_image)
+
+
+if __name__ == "__main__":
+    main()
