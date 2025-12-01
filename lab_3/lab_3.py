@@ -80,3 +80,27 @@ def show_image(image: np.ndarray) -> None:
     plt.show()
 
 
+def parse_arguments() -> argparse.Namespace:
+    """
+    Парсит аргументы командной строки.
+
+    Returns:
+        argparse.Namespace: Объект с аргументами.
+    """
+    parser = argparse.ArgumentParser(description="Добавление белого шума к изображению")
+
+    parser.add_argument('input_image',type=Path,
+        help='Путь к входному изображению (относительный или абсолютный)'
+    )
+    parser.add_argument('output_image',type=Path,
+        help='Путь для сохранения зашумлённого изображения'
+    )
+    parser.add_argument('--loc',type=float,default=0.0,
+        help='Среднее значение гауссовского шума (по умолчанию: 0.0)'
+    )
+    parser.add_argument('--scale',type=float,default=100.0,
+        help='Стандартное отклонение шума (по умолчанию: 100.0)'
+    )
+    return parser.parse_args()
+
+
