@@ -91,3 +91,20 @@ class ImageViewer(QMainWindow):
         if path:
             self.load_dataset(Path(path))
 
+    def show_current_image(self):
+        if not self.paths:
+            return
+        img_path = self.paths[self.index]
+        pixmap = QPixmap(str(img_path))
+        if pixmap.isNull():
+            self.image_label.setText("Ошибка загрузки изображения")
+        else:
+            # Масштабируем с сохранением пропорций
+            scaled = pixmap.scaled(
+                self.image_label.size() * 0.9,  
+                Qt.KeepAspectRatio,
+                Qt.SmoothTransformation
+            )
+            self.image_label.setPixmap(scaled)
+       
+
