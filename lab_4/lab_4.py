@@ -82,3 +82,20 @@ def sort_df(df: pd.DataFrame, column: str = 'range_r') -> pd.DataFrame:
 
 
 
+def filter_df(df: pd.DataFrame, min_value: int = 100, channel: str = 'r') -> pd.DataFrame:
+    """
+    Фильтрует DataFrame, оставляя только строки с диапазоном яркости >= min_value.
+    
+    Args:
+        df (pd.DataFrame): Входной DataFrame
+        min_value (int): Минимальное значение диапазона
+        channel (str): Канал для фильтрации ('r', 'g' или 'b')
+        
+    Returns:
+        pd.DataFrame: Отфильтрованный DataFrame
+    """
+    column = f'range_{channel}'
+    return df[df[column] >= min_value].reset_index(drop=True)
+
+
+
