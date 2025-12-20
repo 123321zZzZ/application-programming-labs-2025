@@ -81,3 +81,8 @@ class ImageViewer(QMainWindow):
         except Exception as e:
             QMessageBox.critical(self, "Ошибка", str(e))
 
+    def load_csv(self):
+        path, _ = QFileDialog.getOpenFileName(self, "Выберите аннотацию CSV", "", "CSV (*.csv)")
+        if path:
+            self.load_dataset(Path(path))
+
