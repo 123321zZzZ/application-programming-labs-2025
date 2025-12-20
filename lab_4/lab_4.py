@@ -99,3 +99,30 @@ def filter_df(df: pd.DataFrame, min_value: int = 100, channel: str = 'r') -> pd.
 
 
 
+def plot_ranges(df: pd.DataFrame, save_path: Path) -> None:
+    """
+    Строит график диапазонов яркости по каналам R, G, B.
+    
+    Args:
+        df (pd.DataFrame): DataFrame с данными (должен быть отсортирован)
+        save_path (Path): Путь для сохранения графика
+    """
+    x = range(len(df))
+    
+    plt.figure(figsize=(10, 6))
+    plt.plot(x, df['range_r'], 'r-.', label='Red channel', linewidth=1)
+    plt.plot(x, df['range_g'], 'g--', label='Green channel', linewidth=1)
+    plt.plot(x, df['range_b'], 'b:', label='Blue channel', linewidth=1)
+    
+    plt.title('Brightness Range by Color Channels')
+    plt.xlabel('Image Index (sorted by range_r)')
+    plt.ylabel('Brightness Range (max - min)')
+    plt.legend()
+    plt.grid(True, alpha=0.3)
+    
+    plt.tight_layout()
+    plt.savefig(save_path, dpi=100)
+    plt.show()
+
+
+
