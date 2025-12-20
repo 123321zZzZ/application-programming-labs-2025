@@ -108,3 +108,11 @@ class ImageViewer(QMainWindow):
             self.image_label.setPixmap(scaled)
        
 
+    def update_buttons(self):
+        has_images = len(self.paths) > 0
+        
+        if has_images:
+            self.prev_btn.setEnabled(self.index > 0)
+            self.next_btn.setEnabled(self.index < len(self.paths) - 1)
+
+  
