@@ -86,3 +86,8 @@ class ImageViewer(QMainWindow):
         if path:
             self.load_dataset(Path(path))
 
+    def load_folder(self):
+        path = QFileDialog.getExistingDirectory(self, "Выберите папку")
+        if path:
+            self.load_dataset(Path(path))
+
