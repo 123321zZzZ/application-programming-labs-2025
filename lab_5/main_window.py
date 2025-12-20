@@ -17,3 +17,12 @@ else:
     raise RuntimeError(f"Папка lab_2 не найдена: {lab2_dir}")
 
 
+class ImageViewer(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        self.paths = []
+        self.index = 0
+        self.init_ui()
+
+
+
