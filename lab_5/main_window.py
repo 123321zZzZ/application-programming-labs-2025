@@ -67,3 +67,17 @@ class ImageViewer(QMainWindow):
 
         self.update_buttons()
 
+    def load_dataset(self, source_path: Path):
+        """Загружает датасет через итератор"""
+        try:
+            iterator = ImageFileIterator(source_path)
+            self.paths = list(iterator)
+            if not self.paths:
+                QMessageBox.warning(self, "Пусто", "Изображения не найдены")
+                return
+            self.index = 0
+            self.show_current_image()
+            self.update_buttons()
+        except Exception as e:
+            QMessageBox.critical(self, "Ошибка", str(e))
+
