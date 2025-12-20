@@ -35,3 +35,35 @@ def load_annotation() -> pd.DataFrame:
     
     return pd.DataFrame(data)
 
+def add_brightness_ranges(df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Добавляет колонки с диапазоном яркости по каналам R, G, B.
+    
+    Для каждого изображения вычисляет разницу между максимальным и минимальным 
+    значением пикселей в каждом цветовом канале.
+    
+    Args:
+        df (pd.DataFrame): Входной DataFrame с путями к изображениям
+        
+    Returns:
+        pd.DataFrame: DataFrame с добавленными колонками диапазонов яркости
+    """
+    ranges_r, ranges_g, ranges_b = [], [], []
+    
+    for path in df['absolute_path']:
+        img = cv2.imread(str(path))
+        if img is not None:
+            # OpenCV: BGR формат
+            # Каналы: [0]=B (синий), [1]=G (зеленый), [2]=R (красный)
+            ranges_b.append(int(img[:, :, 0].max() - img[:, :, 0].min()))
+            ranges_g.append(int(img[:, :, 1].max() - img[:, :, 1].min()))
+            ranges_r.append(int(img[:, :, 2].max() - img[:, :, 2].min()))
+    
+    df = df.copy()
+    df['range_r'] = ranges_r
+    df['range_g'] = ranges_g
+    df['range_b'] = ranges_b
+    return df
+
+
+
