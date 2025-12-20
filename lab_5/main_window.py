@@ -26,3 +26,44 @@ class ImageViewer(QMainWindow):
 
 
 
+    def init_ui(self):
+        self.setWindowTitle("Adobe_Photoshop")
+        self.setGeometry(100, 100, 1000, 600)
+
+        central = QWidget()
+        self.setCentralWidget(central)
+        layout = QVBoxLayout(central)
+
+        # Кнопки
+        btn_layout = QHBoxLayout()
+        
+        self.btn_load_csv = QPushButton("Загрузить аннотацию (CSV)")
+        self.btn_load_csv.clicked.connect(self.load_csv)
+        
+        self.btn_load_folder = QPushButton("Загрузить папку")
+        self.btn_load_folder.clicked.connect(self.load_folder)
+        
+        # Добавляем кнопки навигации сразу (но disabled)
+        self.prev_btn = QPushButton("◀ Назад")
+        self.next_btn = QPushButton("Вперёд ▶")
+        self.prev_btn.clicked.connect(self.prev_image)
+        self.next_btn.clicked.connect(self.next_image)
+        self.prev_btn.setEnabled(False)  # ← НЕАКТИВНЫЕ
+        self.next_btn.setEnabled(False)  # ← НЕАКТИВНЫЕ
+        
+        btn_layout.addWidget(self.btn_load_csv)
+        btn_layout.addWidget(self.btn_load_folder)
+        btn_layout.addWidget(self.prev_btn)
+        btn_layout.addWidget(self.next_btn)
+        
+        layout.addLayout(btn_layout)
+
+        
+
+        # Изображение
+        self.image_label = QLabel()
+        self.image_label.setAlignment(Qt.AlignCenter)
+        layout.addWidget(self.image_label)
+
+        self.update_buttons()
+
