@@ -122,3 +122,10 @@ class ImageViewer(QMainWindow):
             self.show_current_image()
             self.update_buttons()
 
+    def prev_image(self):
+        if self.index > 0:
+            self.index -= 1
+            self.show_current_image()
+            self.update_buttons()
+
+
