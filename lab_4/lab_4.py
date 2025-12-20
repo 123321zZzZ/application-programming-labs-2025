@@ -67,3 +67,18 @@ def add_brightness_ranges(df: pd.DataFrame) -> pd.DataFrame:
 
 
 
+def sort_df(df: pd.DataFrame, column: str = 'range_r') -> pd.DataFrame:
+    """
+    Сортирует DataFrame по указанной колонке в порядке убывания.
+    
+    Args:
+        df (pd.DataFrame): Входной DataFrame
+        column (str): Название колонки для сортировки
+        
+    Returns:
+        pd.DataFrame: Отсортированный DataFrame с новыми индексами
+    """
+    return df.sort_values(by=column, ascending=False).reset_index(drop=True)
+
+
+
