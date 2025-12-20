@@ -126,3 +126,41 @@ def plot_ranges(df: pd.DataFrame, save_path: Path) -> None:
 
 
 
+def main():
+    """
+    Основная функция программы.
+    Выполняет последовательно все этапы обработки данных.
+    """
+    # 1. Загрузка и создание DataFrame
+    df = load_annotation()
+    print(f"Загружено {len(df)} изображений")
+    
+    # 2. Добавление колонок с диапазонами яркости
+    df = add_brightness_ranges(df)
+    print("Добавлены колонки range_r, range_g, range_b")
+    
+    # 3. Сортировка по зеленому каналу
+    df_sorted = sort_df(df, 'range_r')
+    print("Отсортировано по range_b")
+    
+    # 4. Фильтрация (если нужно - раскомментировать)
+    # df_filtered = filter_df(df_sorted, min_value=220, channel='g')
+    # df_final = df_filtered
+    
+    df_final = df_sorted
+    
+    # 5. Сохранение DataFrame
+    output_dir = Path(__file__).parent / 'output'
+    output_dir.mkdir(exist_ok=True)
+    
+    df_final.to_csv(output_dir / 'lab4_result.csv', index=False, encoding='utf-8')
+    print(f"DataFrame сохранен: {output_dir / 'lab4_result.csv'}")
+    
+    # 6. Построение и сохранение графика
+    plot_ranges(df_final, output_dir / 'brightness_ranges.png')
+    print(f"График сохранен: {output_dir / 'brightness_ranges.png'}")
+
+
+if __name__ == "__main__":
+    main()
+
