@@ -116,3 +116,9 @@ class ImageViewer(QMainWindow):
             self.next_btn.setEnabled(self.index < len(self.paths) - 1)
 
   
+    def next_image(self):
+        if self.index < len(self.paths) - 1:
+            self.index += 1
+            self.show_current_image()
+            self.update_buttons()
+
